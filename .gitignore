@@ -1,0 +1,14 @@
+filter_app
+filter_app.exe
+benchmark
+benchmark.exe
+*.o
+*.obj
+results/*.jpg
+results/*.png
+benchmarks/*.csv
+benchmarks/*.png
+.vscode/
+*.swp
+*.swo
+*~
