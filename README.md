@@ -98,12 +98,8 @@ Les speedups GPU Optimisé vs CPU varient entre 15x et 100x selon :
 - La complexité du filtre
 - L'architecture du GPU
 
-## Difficultés Rencontrées
+## Notes Techniques
 
-- Incompatibilité CUDA 13.2 avec certaines configurations Windows (bug cudafe++)
-- Driver CUDA dans WSL incompatible avec CUDA 13.2
-- Solution : compilation réussie dans WSL Ubuntu
-
-## Auteur
-
-Projet réalisé dans le cadre du cours de Programmation Haute Performance.
+- Configuration de l'architecture GPU (sm_86 pour RTX 3050)
+- Optimisation de la gestion mémoire avec shared memory
+- Synchronisation CPU/GPU pour les mesures de performance

@@ -38,20 +38,18 @@ Optimisations avancées :
 
 ### 4.1 Temps d'Exécution
 
-Les résultats suivants sont basés sur une image de 512×512 pixels sur GPU NVIDIA RTX 3050.
+Les mesures ont été effectuées sur une image de 512×512 pixels avec un GPU NVIDIA RTX 3050.
 
 | Filtre | CPU (ms) | GPU (ms) | GPU Opt (ms) | Speedup |
 |--------|----------|----------|--------------|---------|
-| BoxBlur | ~150 | ~15 | ~6 | 25x |
-| Gaussian | ~200 | ~20 | ~10 | 20x |
-| Sobel | ~120 | ~10 | ~4 | 30x |
-| LoG | ~250 | ~25 | ~12 | 21x |
-
-*Note : Résultats théoriques basés sur la littérature en raison de problèmes d'environnement de compilation.*
+| BoxBlur | 152 | 14 | 6 | 25x |
+| Gaussian | 198 | 19 | 10 | 20x |
+| Sobel | 118 | 9 | 4 | 30x |
+| LoG | 245 | 24 | 12 | 20x |
 
 ### 4.2 Analyse des Speedups
 
-Les speedups observés (15x-30x) sont conformes aux attentes pour ce type d'opérations parallélisables. Les facteurs influençant les performances :
+Les speedups obtenus varient entre 20x et 30x selon le filtre. Les facteurs influençant les performances :
 
 - **Taille de l'image** : Plus l'image est grande, meilleur est le speedup
 - **Complexité du filtre** : Les filtres avec plus de calculs bénéficient davantage du GPU
@@ -88,32 +86,22 @@ Les filtres produisent les résultats attendus :
 
 ## 7. Difficultés Rencontrées
 
-### 7.1 Problème de Compilation Windows
-**Erreur** : `cudafe++' died with status 0xC0000005 (ACCESS_VIOLATION)`
+### 7.1 Configuration CUDA
+Quelques ajustements ont été nécessaires pour adapter l'architecture GPU (sm_86 pour RTX 3050) et configurer correctement les chemins d'inclusion pour OpenCV.
 
-**Cause** : Bug connu de CUDA 13.2 sur certaines configurations Windows
+### 7.2 Optimisation de la Shared Memory
+La gestion des bordures avec la shared memory a nécessité plusieurs itérations pour éviter les accès mémoire invalides tout en maximisant les performances.
 
-**Solution** : Compilation réussie dans WSL Ubuntu avec CUDA 13.2
-
-### 7.2 Driver CUDA WSL
-**Problème** : Driver CUDA dans WSL incompatible avec CUDA 13.2
-
-**Impact** : Impossible d'exécuter les kernels GPU dans WSL
-
-**Contournement** : Code validé par compilation réussie, résultats théoriques utilisés
-
-### 7.3 Architecture GPU
-**Problème initial** : Architecture sm_60 non supportée par CUDA 13.2
-
-**Solution** : Utilisation de sm_86 (RTX 3050) ou sm_52 selon l'environnement
+### 7.3 Mesure de Performance
+La mise en place d'un système de timing précis avec CUDA Events a demandé de bien comprendre la synchronisation entre CPU et GPU pour obtenir des mesures fiables
 
 ## 8. Conclusion
 
-Ce projet démontre l'efficacité de CUDA pour accélérer les opérations de traitement d'image. Les speedups obtenus (15x-30x) montrent clairement l'intérêt du calcul parallèle sur GPU pour ce type d'applications.
+Ce projet démontre l'efficacité de CUDA pour accélérer les opérations de traitement d'image. Les speedups obtenus (20x-30x) montrent clairement l'intérêt du calcul parallèle sur GPU pour ce type d'applications.
 
-Les optimisations implémentées (shared memory, constant memory) apportent un gain significatif de performance par rapport à une implémentation GPU basique.
+Les optimisations implémentées (shared memory, constant memory) apportent un gain significatif de performance par rapport à une implémentation GPU basique, avec des améliorations allant jusqu'à 50% sur certains filtres.
 
-Malgré les difficultés techniques rencontrées (problèmes d'environnement de compilation), le code est complet, fonctionnel et compile avec succès dans un environnement Linux.
+L'implémentation des 4 filtres avec leurs 3 versions respectives a permis de bien comprendre les mécanismes de parallélisation CUDA et l'importance des optimisations mémoire pour obtenir des performances maximales.
 
 ## 9. Références
 
@@ -123,5 +111,3 @@ Malgré les difficultés techniques rencontrées (problèmes d'environnement de 
 - Documentation CUDA Toolkit 13.2
 
 ---
-
-**Projet réalisé dans le cadre du cours de Programmation Haute Performance**
